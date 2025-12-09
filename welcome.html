@@ -1,0 +1,164 @@
+{% extends "layout.html" %}
+{% block title %}Welcome{% endblock %}
+{% block content %}
+
+<section class="py-4 py-md-5">
+    <div class="landing-hero shadow-sm">
+        <div class="landing-hero-inner">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-7">
+                    <div class="d-inline-flex align-items-center gap-2 mb-3 hero-pill px-3 py-2">
+                        <span class="badge bg-primary-subtle text-primary rounded-pill">Exam Guide Bot</span>
+                        <span class="small text-muted">Semester-wise · Unit-wise · Chatbot enabled</span>
+                    </div>
+                    <h1 class="display-5 fw-bold mb-3 gradient-text">Plan, Revise, and Clear Exams with Confidence</h1>
+                    <p class="lead text-muted mb-4">
+                        A professional exam companion for your institution. Students get a clean dashboard for
+                        semester papers and unit-wise notes; administrators maintain a single source of truth
+                        for materials and student requests.
+                    </p>
+
+                    <div class="d-flex flex-wrap gap-3 mb-4">
+                        <div class="welcome-cta">
+                            <a href="javascript:void(0)" id="get-started-btn" class="btn btn-primary btn-lg px-4">
+                                <i class="bi bi-play-circle me-1"></i> Get Started
+                            </a>
+                            <div class="small text-muted mt-2">
+                                Continue as <strong>Student</strong> or <strong>Admin</strong> in the next step.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 small text-muted">
+                        <div class="col-md-4 d-flex align-items-center">
+                            <i class="bi bi-journal-text text-primary me-2 fs-4"></i>
+                            <div>
+                                <div class="fw-semibold">Structured materials</div>
+                                <div>Semesters 1–8, Unit 1–5, neatly organized.</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 d-flex align-items-center">
+                            <i class="bi bi-chat-dots text-success me-2 fs-4"></i>
+                            <div>
+                                <div class="fw-semibold">Smart chatbot</div>
+                                <div>Answers from your own academic content.</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 d-flex align-items-center">
+                            <i class="bi bi-people text-warning me-2 fs-4"></i>
+                            <div>
+                                <div class="fw-semibold">Role-based access</div>
+                                <div>Separate flows for admins and students.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-5">
+                    <div class="welcome-card shadow-lg rounded-4 p-0 h-100 overflow-hidden">
+                        <div class="ratio ratio-4x3">
+                            <img
+                                src="https://images.pexels.com/photos/5212345/pexels-photo-5212345.jpeg?auto=compress&cs=tinysrgb&w=800"
+                                alt="Students studying with laptop and notes"
+                                class="w-100 h-100 object-fit-cover">
+                        </div>
+                        <div class="p-4">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="avatar-circle me-3">
+                                    <span class="avatar-initials">EG</span>
+                                </div>
+                                <div>
+                                    <h5 class="mb-0 fw-semibold">At a glance</h5>
+                                    <small class="text-muted">Built for academic institutions</small>
+                                </div>
+                            </div>
+
+                            <ul class="list-unstyled mb-3 small">
+                                <li class="mb-2">
+                                    <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                    Centralized repository for semester-wise papers and materials.
+                                </li>
+                                <li class="mb-2">
+                                    <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                    Role-based access for admins and students with secure login.
+                                </li>
+                                <li class="mb-2">
+                                    <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                    Student requests workflow to capture missing units and notes.
+                                </li>
+                                <li class="mb-2">
+                                    <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                    Chatbot that leverages your own materials for context-aware answers.
+                                </li>
+                            </ul>
+
+                            <div class="border-top pt-3 small text-muted">
+                                <div class="mb-1 fw-semibold">Getting started</div>
+                                <ol class="mb-0 ps-3">
+                                    <li>Create an <strong>Admin</strong> account using the institution’s secret code.</li>
+                                    <li>Add or review subjects and upload unit-wise materials.</li>
+                                    <li>Invite <strong>Students</strong> to register and start using the dashboard and bot.</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+    </div>
+
+    <div class="row mt-4" id="role-select" style="display: none;">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title mb-3">Continue as</h5>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="p-3 border rounded-3 h-100">
+                                <h6 class="fw-semibold mb-1">Student</h6>
+                                <p class="small text-muted mb-2">
+                                    Access your semester dashboard, unit-wise notes, and chatbot.
+                                </p>
+                                <a href="{{ url_for('login', role='student') }}" class="btn btn-primary btn-sm me-2">
+                                    Login as Student
+                                </a>
+                                <a href="{{ url_for('register', role='student') }}" class="btn btn-outline-primary btn-sm">
+                                    Register
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-3 border rounded-3 h-100">
+                                <h6 class="fw-semibold mb-1">Admin</h6>
+                                <p class="small text-muted mb-2">
+                                    Manage papers, materials, and student requests for your institution.
+                                </p>
+                                <a href="{{ url_for('login', role='admin') }}" class="btn btn-dark btn-sm me-2">
+                                    Login as Admin
+                                </a>
+                                <a href="{{ url_for('register', role='admin') }}" class="btn btn-outline-dark btn-sm">
+                                    Register
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const btn = document.getElementById("get-started-btn");
+        const roleSection = document.getElementById("role-select");
+        if (btn && roleSection) {
+            btn.addEventListener("click", function () {
+                roleSection.style.display = "block";
+                roleSection.scrollIntoView({behavior: "smooth"});
+            });
+        }
+    });
+</script>
+
+{% endblock %}
+
+

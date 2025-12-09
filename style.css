@@ -1,0 +1,167 @@
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.landing-hero {
+    background: radial-gradient(circle at top left, #0d6efd22, transparent 55%),
+                radial-gradient(circle at bottom right, #20c99722, transparent 55%);
+    border-radius: 1.75rem;
+    padding: 2.5rem 2.25rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.landing-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(13,110,253,0.12), rgba(32,201,151,0.12));
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.landing-hero-inner {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-pill {
+    backdrop-filter: blur(10px);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(148, 163, 184, 0.5);
+}
+
+.gradient-text {
+    background: linear-gradient(90deg, #0d6efd, #20c997);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.welcome-card {
+    border-radius: 1.5rem;
+    backdrop-filter: blur(14px);
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.avatar-circle {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0d6efd, #20c997);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 600;
+}
+
+.bg-soft-primary {
+    background-color: rgba(13, 110, 253, 0.08) !important;
+}
+
+.bg-soft-success {
+    background-color: rgba(25, 135, 84, 0.08) !important;
+}
+
+.bg-soft-info {
+    background-color: rgba(13, 202, 240, 0.08) !important;
+}
+
+.bg-soft-warning {
+    background-color: rgba(255, 193, 7, 0.12) !important;
+}
+
+.stat-card {
+    border-radius: 1rem;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    box-shadow: 0 0.75rem 1.5rem rgba(15, 23, 42, 0.07) !important;
+}
+
+.paper-card, .unit-card {
+    border-radius: 1rem;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.paper-card:hover, .unit-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0.75rem 1.5rem rgba(15, 23, 42, 0.15);
+}
+
+.admin-hero {
+    border-radius: 1.25rem;
+    padding: 1.25rem 1.5rem;
+    background: linear-gradient(120deg, rgba(13,110,253,0.08), rgba(32,201,151,0.12));
+    border: 1px solid rgba(148,163,184,0.5);
+}
+
+.admin-hero-title {
+    color: #0f172a;
+}
+
+.badge-pill-soft {
+    border-radius: 999px;
+    padding: 0.25rem 0.75rem;
+    background: rgba(15,23,42,0.06);
+}
+
+.chatbot-toggle {
+    position: fixed;
+    right: 28px;
+    bottom: 32px;
+    width: 68px;
+    height: 68px;
+    border-radius: 40px;
+    background: linear-gradient(135deg, #0d6efd, #20c997);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 1050;
+    box-shadow: 0 0.75rem 1.5rem rgba(15, 23, 42, 0.25);
+    font-size: 1.9rem;
+}
+
+.chatbot-window {
+    position: fixed;
+    right: 24px;
+    bottom: 32px;
+    width: 340px;
+    max-height: 70vh;
+    display: none;
+    z-index: 1050;
+    border-radius: 1rem;
+}
+
+.chatbot-messages {
+    max-height: calc(70vh - 120px);
+    overflow-y: auto;
+    background-color: #f8fafc;
+}
+
+.chatbot-message {
+    padding: 0.4rem 0.7rem;
+    border-radius: 0.6rem;
+    margin-bottom: 0.25rem;
+    font-size: 0.84rem;
+}
+
+.chatbot-message.user {
+    background-color: #0d6efd;
+    color: #fff;
+    margin-left: 3rem;
+}
+
+.chatbot-message.bot {
+    background-color: #e2e8f0;
+    color: #111827;
+    margin-right: 3rem;
+}
+
+.w3-layout section h6 {
+    color: #0d6efd;
+}
+
+

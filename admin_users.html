@@ -1,0 +1,61 @@
+{% extends "layout.html" %}
+{% block title %}View Users{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="fw-bold mb-0">All Users</h3>
+    <span class="badge bg-primary-subtle text-primary">
+        Total: {{ users|length }}
+    </span>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body">
+        <div class="table-responsive" style="max-height: 540px; overflow-y: auto;">
+            <table class="table table-sm align-middle">
+                <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Reg. No</th>
+                    <th>Department</th>
+                    <th>Year</th>
+                    <th>Batch</th>
+                    <th>Semester</th>
+                    <th>Joined On</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for u in users %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ u.name }}</td>
+                        <td>{{ u.email }}</td>
+                        <td>
+                            <span class="badge bg-{{ 'dark' if u.role == 'admin' else 'success' }}">
+                                {{ u.role|capitalize }}
+                            </span>
+                        </td>
+                        <td>{{ u.register_no or '-' }}</td>
+                        <td>{{ u.department or '-' }}</td>
+                        <td>{{ u.year or '-' }}</td>
+                        <td>{{ u.batch or '-' }}</td>
+                        <td>{{ u.semester or '-' }}</td>
+                        <td><small class="text-muted">{{ u.created_at }}</small></td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="10" class="text-center text-muted small">
+                            No users found.
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+

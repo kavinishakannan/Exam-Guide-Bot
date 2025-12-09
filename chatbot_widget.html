@@ -1,0 +1,26 @@
+<div id="chatbot-toggle" class="chatbot-toggle">
+    <i class="bi bi-cloud-fill"></i>
+</div>
+
+<div id="chatbot-window" class="chatbot-window card shadow-lg">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <div>
+            <strong>Exam Guide Bot</strong>
+        </div>
+        <button type="button" class="btn btn-sm btn-light" id="chatbot-close">
+            <i class="bi bi-x-lg"></i>
+        </button>
+    </div>
+    <div class="card-body p-2 chatbot-messages" id="chatbot-messages"></div>
+    <div class="card-footer p-2">
+        <form id="chatbot-form" class="d-flex gap-2">
+            <input type="text" id="chatbot-input" class="form-control form-control-sm"
+                   placeholder="Type your question..." autocomplete="off">
+            <button class="btn btn-primary btn-sm" type="submit">
+                <i class="bi bi-send"></i>
+            </button>
+        </form>
+    </div>
+</div>
+
+

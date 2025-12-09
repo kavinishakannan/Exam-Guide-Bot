@@ -1,0 +1,167 @@
+{% extends "layout.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+
+<div class="admin-hero mb-4 d-flex justify-content-between align-items-center">
+    <div>
+        <h2 class="fw-bold mb-1 admin-hero-title">Admin Control Center</h2>
+        <p class="text-muted mb-0 small">
+            Live overview of students, papers, materials, and requests in Exam Guide Bot.
+        </p>
+        <div class="mt-2 d-flex gap-2 small">
+            <span class="badge-pill-soft">
+                <i class="bi bi-circle-fill text-primary me-1"></i> Students {{ total_students }}
+            </span>
+            <span class="badge-pill-soft">
+                <i class="bi bi-circle-fill text-success me-1"></i> Subjects {{ total_subjects }}
+            </span>
+            <span class="badge-pill-soft">
+                <i class="bi bi-circle-fill text-info me-1"></i> Materials {{ total_materials }}
+            </span>
+            <span class="badge-pill-soft">
+                <i class="bi bi-circle-fill text-warning me-1"></i> Requests {{ total_requests }}
+            </span>
+        </div>
+    </div>
+    <div class="d-flex flex-column flex-sm-row flex-wrap gap-2">
+        <a href="{{ url_for('admin_users') }}" class="btn btn-light btn-sm">
+            <i class="bi bi-people me-1 text-secondary"></i> Users
+        </a>
+        <a href="{{ url_for('manage_subjects') }}" class="btn btn-primary btn-sm text-white">
+            <i class="bi bi-journal-text me-1"></i> Papers
+        </a>
+        <a href="{{ url_for('manage_materials') }}" class="btn btn-success btn-sm text-white">
+            <i class="bi bi-folder2-open me-1"></i> Materials
+        </a>
+        <a href="{{ url_for('admin_requests') }}" class="btn btn-warning btn-sm">
+            <i class="bi bi-inbox me-1"></i> Requests
+        </a>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card stat-card bg-soft-primary border-0 shadow-sm h-100">
+            <div class="card-body d-flex flex-column justify-content-between">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                    <h6 class="text-muted text-uppercase small mb-0">Students</h6>
+                    <i class="bi bi-mortarboard text-primary"></i>
+                </div>
+                <h2 class="fw-bold mb-0">{{ total_students }}</h2>
+                <small class="text-muted">Active student accounts</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card bg-soft-success border-0 shadow-sm h-100">
+            <div class="card-body d-flex flex-column justify-content-between">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                    <h6 class="text-muted text-uppercase small mb-0">Subjects</h6>
+                    <i class="bi bi-journal-bookmark text-success"></i>
+                </div>
+                <h2 class="fw-bold mb-0">{{ total_subjects }}</h2>
+                <small class="text-muted">Papers across all semesters</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card bg-soft-info border-0 shadow-sm h-100">
+            <div class="card-body d-flex flex-column justify-content-between">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                    <h6 class="text-muted text-uppercase small mb-0">Materials</h6>
+                    <i class="bi bi-folder-symlink text-info"></i>
+                </div>
+                <h2 class="fw-bold mb-0">{{ total_materials }}</h2>
+                <small class="text-muted">Uploaded notes, PDFs &amp; links</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card bg-soft-warning border-0 shadow-sm h-100">
+            <div class="card-body d-flex flex-column justify-content-between">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                    <h6 class="text-muted text-uppercase small mb-0">Requests</h6>
+                    <i class="bi bi-bell text-warning"></i>
+                </div>
+                <h2 class="fw-bold mb-0">{{ total_requests }}</h2>
+                <small class="text-muted">Student material requests</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title mb-2">Quick actions</h5>
+                <p class="small text-muted mb-3">
+                    Frequently used management actions to keep your content updated.
+                </p>
+                <div class="list-group list-group-flush small">
+                    <a href="{{ url_for('manage_subjects') }}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                        <span>
+                            <strong>Update papers / subjects</strong><br>
+                            <span class="text-muted">Add, rename or deactivate subjects per semester.</span>
+                        </span>
+                        <i class="bi bi-chevron-right text-muted"></i>
+                    </a>
+                    <a href="{{ url_for('manage_materials') }}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                        <span>
+                            <strong>Upload or edit materials</strong><br>
+                            <span class="text-muted">Maintain unit-wise notes, PDFs and video links.</span>
+                        </span>
+                        <i class="bi bi-chevron-right text-muted"></i>
+                    </a>
+                    <a href="{{ url_for('admin_requests') }}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                        <span>
+                            <strong>Review student requests</strong><br>
+                            <span class="text-muted">Identify missing subjects, units or topics.</span>
+                        </span>
+                        <i class="bi bi-chevron-right text-muted"></i>
+                    </a>
+                    <a href="{{ url_for('admin_users') }}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                        <span>
+                            <strong>Check user registry</strong><br>
+                            <span class="text-muted">View all registered admins and students.</span>
+                        </span>
+                        <i class="bi bi-chevron-right text-muted"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title mb-2">Admin guidelines</h5>
+                <p class="small text-muted mb-3">
+                    Short recommendations to keep Exam Guide Bot effective for your students.
+                </p>
+                <ul class="small text-muted mb-0">
+                    <li class="mb-2">
+                        Keep subject names consistent across <strong>Manage Papers</strong> and
+                        <strong>View Materials</strong> so student dashboards map units correctly.
+                    </li>
+                    <li class="mb-2">
+                        Prefer clear, well‑structured explanations when adding materials; attach PDFs or
+                        videos for detailed references.
+                    </li>
+                    <li class="mb-2">
+                        Regularly check student requests to understand which subjects and units need
+                        additional focus or updated content.
+                    </li>
+                    <li>
+                        Encourage faculty and students to use the chatbot so that concepts and units are
+                        revised continuously, not just before exams.
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+

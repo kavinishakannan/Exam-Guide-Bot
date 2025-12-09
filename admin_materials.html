@@ -1,0 +1,183 @@
+{% extends "layout.html" %}
+{% block title %}Manage Materials{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="fw-bold mb-0">Manage Materials</h3>
+    <form method="get" class="d-flex align-items-center">
+        <label class="me-2 small text-muted">Semester</label>
+        <select name="semester" class="form-select form-select-sm me-2" onchange="this.form.submit()">
+            <option value="">All</option>
+            {% for s in semesters %}
+                <option value="{{ s }}" {% if semester_filter == s %}selected{% endif %}>{{ s }}</option>
+            {% endfor %}
+        </select>
+    </form>
+</div>
+<div class="row">
+    <div class="col-md-5 mb-3">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title mb-3">Add Material</h5>
+                <form method="post">
+                    <input type="hidden" name="action" value="add">
+                    <div class="row">
+                        <div class="col-md-4 mb-2">
+                            <label class="form-label">Semester</label>
+                            <select name="semester" class="form-select" required>
+                                {% for s in range(1, 9) %}
+                                    <option value="{{ s }}">{{ s }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-8 mb-2">
+                            <label class="form-label">Subject (choose from existing papers)</label>
+                            <select name="subject" class="form-select" required>
+                                {% for sub in subjects %}
+                                    <option value="{{ sub.subject_name }}">
+                                        Sem {{ sub.semester }} - {{ sub.subject_name }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4 mb-2">
+                            <label class="form-label">Unit</label>
+                            <select name="unit" class="form-select" required>
+                                {% for u in range(1, 6) %}
+                                    <option value="{{ u }}">Unit {{ u }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-8 mb-2">
+                            <label class="form-label">Title</label>
+                            <input type="text" name="title" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label">Content (HTML / Text)</label>
+                        <textarea name="content" class="form-control" rows="4" required></textarea>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-2">
+                            <label class="form-label">PDF Link (optional)</label>
+                            <input type="url" name="pdf_url" class="form-control">
+                        </div>
+                        <div class="col-md-6 mb-2">
+                            <label class="form-label">YouTube Link (optional)</label>
+                            <input type="url" name="video_url" class="form-control">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100 mt-2">Add Material</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-7">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title mb-3">All Materials</h5>
+                <div class="table-responsive" style="max-height: 480px; overflow-y: auto;">
+                    <table class="table table-sm align-middle">
+                        <thead>
+                        <tr>
+                            <th>Sem</th>
+                            <th>Subject</th>
+                            <th>Unit</th>
+                            <th>Title</th>
+                            <th>PDF</th>
+                            <th>Video</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {% for m in materials %}
+                            <tr>
+                                <td>{{ m.semester }}</td>
+                                <td>{{ m.subject }}</td>
+                                <td>{{ m.unit }}</td>
+                                <td>{{ m.title }}</td>
+                                <td>
+                                    {% if m.pdf_url %}
+                                        <a href="{{ m.pdf_url }}" target="_blank" class="btn btn-sm btn-outline-primary">
+                                            <i class="bi bi-file-earmark-pdf"></i>
+                                        </a>
+                                    {% else %}
+                                        <span class="text-muted small">-</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if m.video_url %}
+                                        <a href="{{ m.video_url }}" target="_blank" class="btn btn-sm btn-outline-danger">
+                                            <i class="bi bi-youtube"></i>
+                                        </a>
+                                    {% else %}
+                                        <span class="text-muted small">-</span>
+                                    {% endif %}
+                                </td>
+                                <td class="text-end">
+                                    <button class="btn btn-sm btn-outline-secondary me-1"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#editMaterial{{ m.id }}">Edit</button>
+                                    <form method="post" class="d-inline"
+                                          onsubmit="return confirm('Delete this material?');">
+                                        <input type="hidden" name="action" value="delete">
+                                        <input type="hidden" name="id" value="{{ m.id }}">
+                                        <button class="btn btn-sm btn-outline-danger">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+
+                            <div class="modal fade" id="editMaterial{{ m.id }}" tabindex="-1">
+                                <div class="modal-dialog modal-lg">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title">Edit Material</h5>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                        </div>
+                                        <form method="post">
+                                            <div class="modal-body">
+                                                <input type="hidden" name="action" value="edit">
+                                                <input type="hidden" name="id" value="{{ m.id }}">
+                                                <div class="mb-2">
+                                                    <label class="form-label">Title</label>
+                                                    <input type="text" name="title" class="form-control" value="{{ m.title }}" required>
+                                                </div>
+                                                <div class="mb-2">
+                                                    <label class="form-label">Content</label>
+                                                    <textarea name="content" class="form-control" rows="6" required>{{ m.content }}</textarea>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-md-6 mb-2">
+                                                        <label class="form-label">PDF Link</label>
+                                                        <input type="url" name="pdf_url" class="form-control" value="{{ m.pdf_url }}">
+                                                    </div>
+                                                    <div class="col-md-6 mb-2">
+                                                        <label class="form-label">YouTube Link</label>
+                                                        <input type="url" name="video_url" class="form-control" value="{{ m.video_url }}">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                                <button type="submit" class="btn btn-primary">Save changes</button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        {% else %}
+                            <tr>
+                                <td colspan="5" class="text-center text-muted small">No materials found.</td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+

@@ -1,0 +1,35 @@
+{% extends "layout.html" %}
+{% block title %}{{ subject.subject_name }} Units{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h3 class="fw-bold mb-0">{{ subject.subject_name }}</h3>
+        <p class="text-muted small mb-0">
+            Semester {{ subject.semester }} · Choose a unit to view W3Schools-style notes.
+        </p>
+    </div>
+    <a href="{{ url_for('student_subjects', semester=subject.semester) }}" class="btn btn-outline-secondary btn-sm">
+        Back to Papers
+    </a>
+</div>
+<div class="row g-3">
+    {% for u in units %}
+        <div class="col-md-4">
+            <a href="{{ url_for('student_unit_material', subject_id=subject.id, unit=u) }}" class="text-decoration-none">
+                <div class="card border-0 shadow-sm h-100 unit-card">
+                    <div class="card-body">
+                        <h5 class="card-title mb-1">Unit {{ u }}</h5>
+                        <p class="text-muted small mb-0">Key points · 2-mark · 16-mark focus</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}
+
+{% block chatbot %}
+{% include "chatbot_widget.html" %}
+{% endblock %}
+
+

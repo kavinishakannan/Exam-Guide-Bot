@@ -1,0 +1,96 @@
+{% extends "layout.html" %}
+{% block title %}Student Dashboard{% endblock %}
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-8">
+        <h2 class="fw-bold mb-1">Student Dashboard</h2>
+        <p class="text-muted small mb-0">
+            Choose your semester, pick a paper, and explore unit-wise notes in a W3Schools-style layout.
+        </p>
+    </div>
+</div>
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title mb-3">Choose Semester</h5>
+                <div class="row g-2">
+                    {% for s in range(1, 9) %}
+                        <div class="col-3">
+                            <a href="{{ url_for('student_subjects', semester=s) }}"
+                               class="btn btn-outline-primary w-100 py-3">
+                                Sem {{ s }}
+                            </a>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title mb-2">How Exam Guide Bot Helps</h5>
+                <ul class="small text-muted mb-0">
+                    <li>Quickly jump to any semester and subject.</li>
+                    <li>See unit-wise breakdown with key points and exam-focused questions.</li>
+                    <li>If a unit is missing, send a one-click request to admin.</li>
+                    <li>Use the chatbot (bottom-right) to ask concept or unit-based questions.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-3">
+    <div class="col-md-8">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title mb-2">Request Missing Materials</h5>
+                <p class="small text-muted">
+                    If a subject or unit is not available yet, you can directly send a request to the admin here.
+                </p>
+                <form method="post" action="{{ url_for('create_request') }}">
+                    <div class="row g-2">
+                        <div class="col-md-2">
+                            <label class="form-label small mb-1">Semester</label>
+                            <select name="semester" class="form-select form-select-sm" required>
+                                {% for s in range(1, 9) %}
+                                    <option value="{{ s }}">{{ s }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small mb-1">Subject</label>
+                            <input type="text" name="subject" class="form-control form-control-sm"
+                                   placeholder="Eg: Data Structures" required>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label small mb-1">Unit</label>
+                            <select name="unit" class="form-select form-select-sm" required>
+                                {% for u in range(1, 6) %}
+                                    <option value="{{ u }}">{{ u }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small mb-1">Message (optional)</label>
+                            <input type="text" name="message" class="form-control form-control-sm"
+                                   placeholder="Eg: Please upload Unit 3 notes soon.">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-warning btn-sm mt-3">
+                        Request Admin to Add Material
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block chatbot %}
+{% include "chatbot_widget.html" %}
+{% endblock %}
+
+
